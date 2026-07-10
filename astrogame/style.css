@@ -1,0 +1,173 @@
+/* ASTRO RUNNER - Phaser 3 + Bootstrap + GSAP | 7G Studio */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --blue: #0774FF;
+    --green: #22c55e;
+    --gold: #fbbf24;
+    --red: #ef4444;
+    --dark: #0a0a1a;
+    --surface: #12122a;
+    --border: #2a2a4a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+
+body { font-family: 'Press Start 2P', monospace; image-rendering: pixelated; }
+
+/* Phaser canvas container */
+#game-mount {
+    position: fixed; inset: 0; z-index: 1;
+}
+#game-mount canvas {
+    display: block; width: 100% !important; height: 100% !important;
+}
+
+/* UI layer sits on top of Phaser canvas */
+#ui-layer {
+    position: fixed; inset: 0; z-index: 10;
+    pointer-events: none;
+}
+
+/* ========== SCREENS ========== */
+.ui-screen {
+    position: absolute; inset: 0;
+    display: none; align-items: center; justify-content: center; flex-direction: column;
+    pointer-events: all;
+}
+.ui-screen.active { display: flex; }
+.overlay { background: rgba(0,0,0,0.92); }
+
+/* ========== START SCREEN ========== */
+.start-bg {
+    position: absolute; inset: 0;
+    background: #000;
+    opacity: 0;
+}
+#start-screen::after {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px);
+    pointer-events: none;
+}
+.start-content {
+    position: relative; z-index: 5;
+    opacity: 0; /* GSAP will animate this in */
+}
+
+.retro-badge {
+    font-size: 0.45rem; color: var(--green);
+    border: 2px solid var(--green);
+    padding: 5px 14px; display: inline-block;
+    text-shadow: 0 0 8px var(--green);
+    margin-bottom: 14px;
+}
+
+.retro-title {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    color: #fff;
+    text-shadow: 4px 4px 0 var(--blue), 8px 8px 0 rgba(7,116,255,0.2);
+    line-height: 1.1;
+}
+.retro-sub {
+    display: block; font-size: clamp(0.65rem, 2vw, 0.9rem);
+    color: var(--gold);
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.6);
+    letter-spacing: 6px; margin-top: 8px;
+}
+
+.retro-tagline {
+    font-size: 0.5rem; color: #64748b;
+    margin-top: 12px; letter-spacing: 1px;
+}
+
+.btn-retro {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.65rem;
+    padding: 12px 26px; border: 3px solid #fff;
+    background: var(--surface); color: #fff;
+    cursor: pointer; transition: transform 0.08s, box-shadow 0.08s;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+    display: inline-block; text-align: center;
+    width: auto;
+}
+.btn-retro:hover { transform: translateY(-3px); box-shadow: 0 5px 0 rgba(0,0,0,0.5); }
+.btn-retro:active { transform: translateY(2px); box-shadow: none; }
+.btn-retro.w-100 { width: 100%; display: block; }
+
+.btn-retro-primary { border-color: var(--blue); background: var(--blue); box-shadow: 0 4px 0 #044bb3; }
+.btn-retro-primary:hover { box-shadow: 0 6px 0 #044bb3, 0 0 25px rgba(7,116,255,0.4); }
+.btn-retro-green { border-color: var(--green); color: var(--green); }
+.btn-retro-green:hover { background: var(--green); color: #000; }
+.btn-retro-red { border-color: var(--red); color: var(--red); }
+.btn-retro-red:hover { background: var(--red); color: #fff; }
+
+.retro-controls {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+}
+.retro-controls span {
+    font-size: 0.4rem; color: #475569;
+    border: 1px solid var(--border); padding: 4px 10px;
+}
+
+.retro-footer { font-size: 0.35rem; color: #2d2d4a; margin-top: 24px; letter-spacing: 2px; }
+
+/* ========== RETRO BOX ========== */
+.retro-box {
+    background: var(--surface);
+    border: 3px solid var(--border);
+    padding: 26px 30px;
+    text-align: center;
+    min-width: 280px; max-width: 92vw;
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.5);
+    animation: boxPop 0.2s ease-out;
+}
+@keyframes boxPop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.retro-box h2 { font-size: 0.8rem; margin-bottom: 16px; }
+.gameover-box h2 { color: var(--red); }
+
+/* ========== STATS ========== */
+.stat-box {
+    background: rgba(0,0,0,0.4); border: 2px solid var(--border);
+    padding: 10px 6px; text-align: center;
+}
+.stat-box-gold { border-color: var(--gold); }
+.stat-val { font-size: 0.85rem; }
+.stat-lbl { font-size: 0.3rem; color: #64748b; margin-top: 4px; }
+
+.retro-record {
+    font-size: 0.5rem; color: var(--gold); margin-bottom: 10px;
+    animation: blink 0.5s infinite alternate;
+    text-shadow: 0 0 10px var(--gold);
+}
+@keyframes blink { from { opacity: 0.3; } to { opacity: 1; } }
+
+/* ========== SETTINGS ========== */
+.setting-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 0; border-bottom: 1px solid var(--border);
+    font-size: 0.45rem;
+}
+.setting-row:last-of-type { border-bottom: none; }
+.setting-row label { white-space: nowrap; min-width: 55px; }
+.retro-range {
+    flex: 1; height: 5px;
+    -webkit-appearance: none; background: var(--border); outline: none;
+}
+.retro-range::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 12px; height: 14px;
+    background: var(--blue); border: 2px solid #fff; cursor: pointer;
+}
+.setting-row span { font-size: 0.35rem; color: #64748b; min-width: 30px; }
+
+/* CRT scanlines overlay */
+#ui-layer::after {
+    content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px);
+}
+
+@media (max-width: 600px) {
+    .retro-title { text-shadow: 3px 3px 0 var(--blue); }
+    .retro-box { padding: 18px 14px; min-width: auto; }
+    .btn-retro { font-size: 0.55rem; padding: 10px 18px; }
+}
